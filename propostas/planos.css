@@ -1,0 +1,50 @@
+/* Planos alinhados na posição neutra. A sobreposição suaviza os limites durante o movimento. */
+.panorama{position:absolute;inset:-1% -1% -3%;z-index:-3;pointer-events:none}
+.a .panorama{--art:url(baia.png);--horizon:68%;--near:81%}
+.b .panorama{inset:0 -1.3% -5.5% -.9%;--art:url(fortaleza.png);--horizon:32%;--near:75%}
+.panorama div{position:absolute;inset:0;transition:transform .28s ease-out;background:var(--art) center/100% 100% no-repeat}
+.panorama .far{transform:translate(calc(var(--x)*-.18),calc(var(--y)*-.16 + var(--scroll)*.045))}
+.panorama .middle{mask:linear-gradient(transparent calc(var(--horizon) - 6%),black var(--horizon));transform:translate(calc(var(--x)*-.32),calc(var(--y)*-.27 + var(--scroll)*.018))}
+.panorama .near{mask:linear-gradient(transparent calc(var(--near) - 7%),black var(--near));transform:translate(calc(var(--x)*-.51),calc(var(--y)*-.4 - var(--scroll)*.04))}
+.a .panorama .light{background:radial-gradient(ellipse 26% 29% at 22% 41%,#ffffffdf 18%,transparent),radial-gradient(ellipse at 45% 76%,#fff6cc24,transparent 53%);mix-blend-mode:screen}
+.b .panorama .light{background:radial-gradient(circle at 42.35% 19.5%,#58bfff54,transparent 9%),linear-gradient(90deg,#030d23a3 0%,#030e2680 28%,transparent 44%),linear-gradient(0deg,#00113445,transparent 37%)}
+.a .hero:before,.a .hero:after{transition:translate .25s ease-out}
+.a .wind{filter:drop-shadow(0 0 3px #ffe6b696)}
+.a .wind path{stroke:url(#thread)}
+.stage{isolation:isolate}
+.orbit,.projector,.aura{position:absolute;pointer-events:none}
+.orbit{width:85%;height:93%;top:-1%;border-radius:50%;border:1px solid #12cdff99;box-shadow:inset 0 0 1.7vw #00bcffaa,0 0 .75vw #00bfff77;mask:linear-gradient(black 72%,transparent 99%)}
+.orbit:before,.orbit:after{content:"";position:absolute;border-radius:50%;animation:spin 86s linear infinite}
+.orbit:before{inset:-3%;background:repeating-conic-gradient(#3ff3ff 0deg .44deg,transparent .55deg 3.9deg);mask:radial-gradient(transparent 64%,black 64.4% 68%,transparent 68.5%) intersect,conic-gradient(transparent 0 57deg,black 58deg 119deg,transparent 120deg 261deg,black 262deg 336deg,transparent 337deg)}
+.orbit:after{inset:3.8%;background:conic-gradient(#00bfff 0deg,transparent 49deg,#00aaff66 73deg,#52feff 92deg,transparent 155deg 190deg,#66fcff 248deg,transparent 266deg,#81fbff 323deg,transparent 324deg);mask:radial-gradient(transparent 68.5%,black 69%);animation-direction:reverse}
+.aura{inset:-8% -4% 0;background:radial-gradient(ellipse,#00baff55 0%,#0066cc28 49%,transparent 65%),radial-gradient(ellipse at 50% 89%,#00defc99,transparent 35%);mix-blend-mode:screen}
+.projector{inset:0;width:100%;height:100%;overflow:visible}
+.glow{filter:drop-shadow(0 0 3px #00ccff) drop-shadow(0 2px 9px #00afff);animation:projetor 3s ease-in-out alternate infinite}
+.rays{animation:pulse 2s ease-in-out alternate infinite}
+.b .arena{background:#02102b;isolation:isolate;overflow:hidden}
+.viaduct{position:absolute;inset:5% 0 0 48%;background:url(viaduto.png) center bottom/100% 104%;z-index:-1;mask:linear-gradient(90deg,transparent,black 10%)}
+.viaduct:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 69% 85%,#ff984030,transparent 23%);mix-blend-mode:screen;animation:pulse 4s ease-in-out alternate infinite}
+@media(max-width:760px){
+.a .panorama,.b .panorama{inset:-3%}
+.panorama div{background-size:cover;background-position:44% center}
+.b .panorama div:not(.light){background-position:51% center}
+.b .panorama .light{background:linear-gradient(transparent 23%,#02102be6 66%,#010d25cc)}
+.a .panorama .light{background:radial-gradient(ellipse 67% 25% at 50% 34%,#fffe,transparent)}
+.viaduct{inset:40% 0 0;mask:linear-gradient(transparent,#0008)}
+}
+@media(prefers-reduced-motion:reduce){body:not(.play) .orbit:after{animation:none}}
+
+@media(min-width:761px){
+.a .panorama .near{mask:linear-gradient(transparent 68%,black 75%)}
+.b .panorama .near{mask:linear-gradient(transparent 66%,black 77%)}
+.b .panorama .light{background:radial-gradient(circle at 42.6% 20.6%,#99ceff42,transparent 7%),linear-gradient(90deg,#020d20b5,#010d22a6 28%,transparent 45%),radial-gradient(ellipse 21% 51% at 71% 56%,#05416d55,transparent)}
+.b .stage{right:1.75%}
+.b #featured img{scale:1.026 1}
+.b .picker [data-pick="2"] img{transform-origin:24% 42%}
+
+}
+@media(prefers-reduced-motion:reduce){body:not(.play) .panorama div{transition:none}}
+
+@media(min-width:761px) and (max-width:980px){.a .panorama,.b .panorama{left:-1.3%;right:-1.3%}}
+@media(max-width:760px){.a .hero:after{right:-3vw}.b .stage .projector{filter:drop-shadow(0 2px 5px #00aeff91)}}
+

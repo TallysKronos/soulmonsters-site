@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 32 32">
+  <symbol id="creature" viewBox="0 0 32 32"><path d="m6 13-1-9 9 5h4l9-5-1 9 2 5-12 11L4 18Z"/><path d="m9 16 4 2m10-2-4 2m-6 5 3 2 3-2M16 9v5"/></symbol>
+  <symbol id="spool" viewBox="0 0 32 32"><path d="m8 5 16 22m0-22L8 27M8 5l-4 3 3 4 5-3m12-4 4 3-3 4-5-3M8 27l-4-3 3-4 5 3m12 4 4-3-3-4-5 3"/><path d="m11 12 8-2 4 8-8 5-6-7 2-4 10 8M12 10l9 12"/></symbol>
+  <symbol id="evolution" viewBox="0 0 32 32"><path d="m3 16 4-5 4 5-4 5Zm11 0 5-7 5 7-5 7Zm10-8 5-6m-3 0h3v3M12 16h2m11 0h4"/></symbol>
+  <symbol id="arena" viewBox="0 0 32 32"><path d="m2 20 14-8 14 8-14 9ZM2 15l14-8 14 8M7 22v-8m18 8v-8M16 12V3m-3 3 3-3 3 3"/></symbol>
+  <symbol id="shorts" viewBox="0 0 32 32"><path d="M5 7h22v18H5ZM5 12h22M9 7l3 5m5-5 3 5m5-5 2 3m-14 5 7 4-7 4Z"/></symbol>
+</svg>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Soulmonsters Bolso • SoulDex</title>
+<meta name="description" content="Conheça Soulmonsters Bolso, um jogo brasileiro de criaturas para Android. Explore a SoulDex, descubra evoluções e solicite um convite para o teste fechado.">
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="propostas/site.css">
+<link rel="stylesheet" href="propostas/detalhes.css">
+<link rel="stylesheet" href="propostas/planos.css">
+<link rel="stylesheet" href="propostas/jornada.css">
+<link rel="stylesheet" href="propostas/vistas.css">
+</head>
+<body id="inicio" class="b">
+<header>
+<a class="brand" href="/nocturne"><img src="img/logo.webp" alt="Soulmonsters">BOLSO</a>
+<nav><a href="#jogo">O jogo</a><a href="#dex">SoulDex</a><a href="#evolucao">Evolução</a></nav>
+<a class="cta" href="#teste"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 9h14v9h-2v4h-3v-4h-4v4H7v-4H5zM2 9h2v8H2zm18 0h2v8h-2zM5 8a7 6 0 0 1 14 0z"/><path stroke="currentColor" d="M6 0l3 5m9-5-3 5"/></svg>Teste fechado • Android</a>
+</header>
+<main>
+<section class="hero">
+<div class="panorama" aria-hidden="true">
+ <div class="far"></div><div class="middle"></div><div class="near"></div><div class="light"></div>
+</div>
+
+<div class="stage"><div class="aura"></div><div class="orbit"></div><svg aria-hidden="true" class="projector" viewBox="0 0 720 560" fill="none" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="beam" x2="0" y2="1"><stop stop-color="#44ffff" stop-opacity="0"/><stop offset=".66" stop-color="#68ffff" stop-opacity=".65"/><stop offset="1" stop-color="#03dfff" stop-opacity="0"/></linearGradient>
+  <radialGradient id="lens"><stop stop-color="#0281ee" stop-opacity=".15"/><stop offset=".84" stop-color="#0275dc" stop-opacity=".26"/><stop offset="1" stop-color="#18eaff" stop-opacity=".55"/></radialGradient>
+  <linearGradient id="rim"><stop stop-color="#4cfaff"/><stop offset=".38" stop-color="#00d7ff"/><stop offset=".83" stop-color="#f8ffff"/><stop offset="1" stop-color="#04edff"/></linearGradient>
+ </defs>
+ <g stroke="#14cfff" opacity=".35">
+  <path d="M38 500H720M29 480H720M28 521H720M47 556H720M360 442L26 498M360 442L93 544M360 442L144 607M360 442L529 607M360 442L632 544M360 442L805 498"/>
+  <ellipse cx="360" cy="500" rx="385" ry="45"/>
+ </g>
+ <ellipse cx="360" cy="500" rx="318" ry="39" fill="url(#lens)"/>
+ <g class="glow">
+  <path d="M228 533L197 552H470L443 533" fill="#00acff" fill-opacity=".42" stroke="#27f6ff" stroke-width="5"/>
+  <ellipse cx="360" cy="500" rx="318" ry="39" stroke="url(#rim)" stroke-width="5"/>
+  <ellipse cx="360" cy="500" rx="280" ry="33" stroke="#adffff" stroke-width="2"/>
+  <path d="M165 469Q-74 499 164 531Q-47 500 165 469M555 469Q794 499 556 531Q765 500 555 469" fill="#8effff"/>
+ </g>
+ <g class="rays" stroke="url(#beam)" stroke-width="2">
+ <path d="M70 412V508"/><path d="M103 429V531"/><path d="M136 446V509"/><path d="M154 412V532"/><path d="M192 429V510"/><path d="M271 446V533"/><path d="M394 412V511"/><path d="M431 429V534"/><path d="M518 446V512"/><path d="M575 412V535"/><path d="M604 429V513"/><path d="M640 446V536"/>
+ </g>
+</svg><button id="featured"></button></div>
+<div class="intro"><div aria-live="polite" id="profile"></div><a class="cta" href="#dex">Explorar SoulDex　❯</a></div>
+<div class="picker" role="group" aria-label="Selecionar parceiro"><button aria-label="Anterior" data-step="-1">❮</button><button data-pick="0">Rabbito</button><button data-pick="1">Azulim</button><button data-pick="2">Azultor</button><button aria-label="Próximo" data-step="1">❯</button></div>
+</section>
+<section class="arena"><div class="viaduct" aria-hidden="true"></div><button data-open="trailer" aria-label="Assistir ao trailer"><span class="poster"></span><i>▶</i></button><article><h2>Do treino à arena</h2><p>Treine, evolua e crie laços com seus Soulmonsters em uma jornada original brasileira. Explore regiões únicas, complete a SoulDex e prove suas habilidades nas arenas!</p></article></section>
+
+<div aria-hidden="true" class="vista" data-band="1" style="--row:1.114%"></div>
+<section class="life chapter" id="jogo" aria-labelledby="life-title">
+ <div class="inside split">
+  <div class="copy">
+   <small>Dentro do jogo</small>
+   <h2 id="life-title">Prepare seu time</h2>
+   <div class="switches" id="activities" role="group" aria-label="Cenas do jogo"></div>
+   <div id="scene-copy" aria-live="polite"></div>
+  </div>
+  <button id="screen" aria-label="Ampliar captura do jogo"><img alt="" loading="lazy"><span aria-hidden="true">⤢</span></button>
+ </div>
+</section>
+<div aria-hidden="true" class="vista" data-band="2" style="--row:20.715%"></div>
+<section class="lineage chapter" id="evolucao" aria-labelledby="evo-title">
+ <div class="inside">
+  <div class="section-top"><div><small>Caminhos de evolução</small><h2 id="evo-title">Rotas de evolução</h2></div>
+  <label>Família<select id="family"></select></label></div>
+  <div class="line" id="line"></div>
+ </div>
+</section>
+<div aria-hidden="true" class="vista" data-band="3" style="--row:39.969%"></div>
+<section class="catalog chapter" id="dex" aria-labelledby="dex-title">
+ <div class="inside">
+  <div class="section-top"><div><small id="total"></small><h2 id="dex-title">SoulDex</h2></div>
+   <div class="filters"><input id="query" type="search" placeholder="Nome, família ou número" aria-label="Buscar na SoulDex"><select id="element" aria-label="Filtrar por elemento"></select></div>
+  </div>
+  <div class="entries" id="entries"></div>
+  <div class="pages"><button id="prev" aria-label="Página anterior">←</button><span id="count" role="status"></span><button id="next" aria-label="Próxima página">→</button></div>
+ </div>
+</section>
+<div aria-hidden="true" class="vista" data-band="4" style="--row:59.570%"></div>
+<section class="cinema chapter" id="filmes" aria-labelledby="films-title">
+ <div class="inside split">
+  <div><small>Curtas de Soulmonsters</small><h2 id="films-title">Além da arena</h2>
+  <div id="playlist" role="group" aria-label="Escolher curta"></div></div>
+  <video id="film" controls playsinline preload="none" aria-label="Curta selecionado"></video>
+ </div>
+</section>
+<div aria-hidden="true" class="vista" data-band="5" style="--row:79.170%"></div>
+<section class="callout chapter" id="teste" aria-labelledby="test-title">
+ <div class="inside split">
+  <img class="team" src="img/epico-v1/criaturas-keyart.webp" alt="Azultor, Auriflama e Velocista Relâmpago em voo" loading="lazy">
+  <div><small>Teste fechado · Android</small><h2 id="test-title">Entre para o teste</h2>
+  <p>Envie o e-mail da conta Google que você usa no Android. Se receber o convite, abra a Google Play com essa mesma conta para instalar o jogo.</p>
+  <a class="cta" href="mailto:tallys.roberto@hotmail.com?subject=Teste%20fechado%20Soulmonsters%20Bolso&amp;body=Minha%20conta%20Google%20do%20Android%3A%20">Solicitar convite por e-mail ↗</a>
+  <a class="address" href="mailto:tallys.roberto@hotmail.com">tallys.roberto@hotmail.com</a>
+  </div>
+ </div>
+</section>
+<div aria-hidden="true" class="vista" data-band="6" style="--row:99.001%"></div>
+<section class="faq chapter" aria-labelledby="faq-title">
+ <div class="inside"><div class="heading"><h2 id="faq-title">Dúvidas frequentes</h2><img loading="lazy" alt="" src="img/mon-guaravento.webp"></div><div>
+  <details><summary>Em quais aparelhos posso jogar?</summary><p>O teste fechado de Soulmonsters Bolso está disponível para Android, pela Google Play.</p></details>
+  <details><summary>O teste tem anúncios ou compras?</summary><p>Não. Durante o teste, você pode jogar sem anúncios e sem compras dentro do jogo.</p></details>
+  <details><summary>Como encontro as evoluções do meu parceiro?</summary><p>Busque o nome na <a href="#dex">SoulDex</a>, abra a ficha e selecione “Ver evoluções”. Escolha uma das formas conectadas para seguir por aquele caminho.</p></details>
+  <details><summary>Como relatar um problema?</summary><p>Na <a href="suporte.html">página de suporte</a> você encontra os canais de contato. Informe o modelo do aparelho e o que aconteceu antes do erro.</p></details></div>
+ </div>
+</section>
+</main>
+<footer><a href="#inicio"><img src="img/logo.webp" alt="Voltar ao início"></a><a href="#filmes">Curtas</a><a href="index.html">Aventura ↗</a><button data-open="trailer">Trailer</button><button id="motion">Pausar animações</button><a href="suporte.html">Suporte</a><a href="privacidade.html">Privacidade</a></footer>
+<dialog aria-labelledby="heading"><button id="close" aria-label="Fechar">×</button><h2 id="heading"></h2><div id="content"></div></dialog>
+<script src="souldex-data.js"></script>
+<script src="propostas/site.js"></script>
+</body></html>

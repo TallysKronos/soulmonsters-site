@@ -1,0 +1,58 @@
+/* A faixa se sobrepõe às duas cenas. Só as bordas deixam o cenário vizinho aparecer. */
+.vista{
+ position:relative;isolation:isolate;overflow:hidden;pointer-events:none;z-index:1;
+ --atlas:max(108vw,1050px);--travel:min(32px,2.5vw + 7px);--pan:0px;
+ --edge:clamp(14px,1.6vw,32px);
+ height:calc(var(--atlas) * .102);
+ margin-block:calc(-1 * var(--edge));
+ mask-image:linear-gradient(transparent,#000 var(--edge),#000 calc(100% - var(--edge)),transparent);
+ view-timeline-name:--vista;
+}
+.vista::before{
+ content:'';position:absolute;left:50%;top:0;
+ width:var(--atlas);height:100%;
+ transform:translateX(calc(-50% + var(--pan)));
+ background:url(voo-dia.png) center var(--row) / 100% auto no-repeat;
+}
+.vista::after{
+ content:'';position:absolute;inset:0;
+ background:linear-gradient(var(--top,#fff9ef),transparent 23%,transparent 78%,var(--base,#fff9ef));
+}
+.a .vista+.chapter::before,.b .vista+.chapter::after{display:none}
+.a .vista[data-band="3"]{--base:#9fe0ff}
+.a .vista[data-band="4"]{--top:#fffbf2;--base:#03142f}
+.a .vista[data-band="5"]{--top:#03142f}
+.b .vista{--top:#03122b;--base:#03122b}
+.b .vista::before{background-image:url(voo-noite.png)}
+.b .vista::after{background:linear-gradient(#03122b,transparent 16%,transparent 77%,#03122b),linear-gradient(90deg,#03122b50,transparent 22%,transparent 78%,#03122b50)}
+.b .vista:is([data-band="2"],[data-band="3"],[data-band="6"]){
+ height:calc(var(--atlas) * .113);
+ background:linear-gradient(#03122b 0%,#001836 24%,#03122b);
+}
+.b .vista:is([data-band="2"],[data-band="3"],[data-band="6"])::before{
+ top:auto;bottom:0;height:calc(var(--atlas) * .102);
+ mask-image:linear-gradient(transparent,#000 8%);
+}
+.b .vista[data-band="2"]:before{background-position-y:19.83%}
+.a .vista[data-band="2"]:before{background-position-y:20.48%}
+.a .vista[data-band="2"]:after{background:linear-gradient(#fff9ef8a,transparent 17%,transparent 75%,#fff9ef)}
+.a .vista[data-band="4"]:after{background:linear-gradient(#fffbf2,transparent 30%,transparent 82%,#03142f)}
+.a .vista[data-band="5"]:after{background:linear-gradient(#03142f,transparent 24%,transparent 72%),linear-gradient(12deg,#54a0f8,transparent 16%),linear-gradient(-12deg,#fff9ef,transparent 16%)}
+.b .vista[data-band="3"]:before{background-position-y:39.56%}
+.vista>div{position:absolute;inset:0;z-index:1;transform:translateX(calc(var(--pan) * -1.4))}
+.vista span{position:absolute;left:var(--left);top:var(--high);filter:drop-shadow(0 0 4px #ffcb47)}
+.b .vista span{filter:drop-shadow(0 0 4px #00edff)}
+.vista span:after{content:'';display:block;width:clamp(5px,.62vw,11px);aspect-ratio:1;background:white;clip-path:polygon(50% 0,61% 38%,100% 50%,62% 60%,50% 100%,39% 61%,0 50%,40% 39%);animation:vista-spark 3.5s var(--delay) ease-in-out infinite alternate}
+@keyframes vista-spark{from{opacity:.15;translate:0 7px;scale:.55}to{opacity:1;translate:6px -9px;scale:1.22}}
+.paused .vista{--pan:0px!important}
+@keyframes scenery{from{transform:translateX(calc(-50% - var(--travel)))}to{transform:translateX(calc(-50% + var(--travel)))}}
+@keyframes lights{from{transform:translateX(calc(1.4 * var(--travel)))}to{transform:translateX(calc(-1.4 * var(--travel)))}}
+@supports (view-timeline-name:--vista) and (animation-timeline:--vista){
+ .play .vista::before,.play .vista>div{animation:scenery auto linear both;animation-timeline:--vista}
+ .play .vista>div{animation-name:lights}
+ .play .vista:nth-of-type(even)::before,.play .vista:nth-of-type(even)>div{animation-direction:reverse}
+}
+.a .vista[data-band="3"]:before{left:calc(50% + clamp(0px,480px - 50vw,222px))}
+.a .vista[data-band="5"]:before{left:calc(50% - clamp(0px,480px - 50vw,76px))}
+.b .vista[data-band="3"]:before{left:calc(50% - clamp(0px,480px - 50vw,96px))}
+
