@@ -1,0 +1,137 @@
+/* Páginas internas: topo, cenas do jogo, portas do início e passagem entre páginas. */
+nav a[aria-current]{box-shadow:inset 0 -.16em var(--marca,#ffcb3d)}
+.b nav a[aria-current]{--marca:#24ecff}
+.topo{position:relative;isolation:isolate;overflow:hidden;color:#fff;background:#0b47ad var(--arte) center/cover;--arte:url(baia.png)}
+.topo:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#06256fe0,#06256f9c 42%,transparent 78%)}
+.topo .inside{padding-block:clamp(130px,12.5vw,230px) clamp(64px,7.5vw,130px)}
+.a .topo h1,.b .topo h1{all:unset;display:block;max-width:14ch;font:400 clamp(42px,6.2vw,100px)/1.02 Voo;letter-spacing:-.035em;text-wrap:balance;text-shadow:0 .05em 0 #061b40,0 .1em .3em #061b4080}
+.b .topo h1{font:italic 800 clamp(52px,8vw,132px)/.94 'Barlow Condensed';letter-spacing:-.012em;text-transform:uppercase;text-shadow:0 .035em .05em #03142c;max-width:13ch}
+.topo h1:after{content:'';display:block;position:static;margin-top:.16em;width:2.5em;height:.13em;background:#ff5846;clip-path:polygon(0 100%,14% 25%,50% 0,100% 30%,70% 49%,89% 63%,40% 54%)}
+.b .topo h1:after{background:#ffbf24;width:2.5em;height:.09em;clip-path:polygon(0 98%,9% 12%,100% 22%)}
+.topo p{font-size:clamp(18px,1.6vw,25px);line-height:1.45;font-weight:600;max-width:34ch;margin-top:1em;text-shadow:0 1px 4px #061b40}
+.topo p a{text-decoration:underline;text-underline-offset:4px}
+.a .topo:after{content:'';position:absolute;inset:auto 0 -1px;height:clamp(22px,4.6vw,80px);background:var(--base,#fff9ef);mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201402%2070%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22white%22%20d%3D%22M0%2067Q22%2061%2036%2067Q59%2047%2088%2056Q113%2030%20145%2046Q169%2030%20181%2051Q199%2035%20226%2050Q258%2023%20287%2042Q320%2029%20333%2048Q359%2034%20388%2053Q425%2041%20468%2063Q493%2047%20522%2059Q548%2050%20585%2066Q603%2058%20624%2060Q653%2034%20688%2051Q720%2033%20761%2043Q774%2019%20806%2032Q837%206%20875%2022Q916%20-1%20951%2023Q982%2012%201008%2039Q1039%2026%201062%2045Q1086%2038%201109%2052Q1143%2038%201171%2043Q1206%2017%201248%2032Q1287%2014%201311%2025Q1335%207%201353%2018Q1374%202%201402%201V70H0Z%22%2F%3E%3C%2Fsvg%3E") center/100% 100% no-repeat}
+.a .topo-jogo{--arte:url(quintal.png)}
+.a .topo-evolucao{background-position:50% 18%}
+.a .topo-videos{--arte:url(noite.png);--base:#03142f}
+.a .topo-duvidas{--arte:url(quintal.png);background-position:80% 60%}
+.b .topo{--arte:url(fortaleza.png);background-color:#020d22}
+.b .topo:before{background:linear-gradient(90deg,#020d22e8,#020d2299 46%,transparent 80%),linear-gradient(transparent 60%,#05132c)}
+.b .topo-jogo,.b .topo-teste{--arte:url(../img/epico-v1/cidade-portal.webp);background-position:50% 30%}
+.b .topo-videos{--arte:url(noite.png)}
+
+/* Cenas do jogo */
+.grupo h2{margin-bottom:.75em}
+.cenas{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,4.6vw,78px) 5%}
+.cena{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:1.6em;align-items:center}
+.cena h3{font-size:1.5em;line-height:1.12;margin:0;text-wrap:balance}
+.b .cena h3{font:italic 800 2em/1 'Barlow Condensed';text-transform:uppercase;letter-spacing:0}
+.cena p{margin:.6em 0 0;font-weight:500}
+.tela{display:block;width:100%;border:5px solid var(--panel);border-radius:var(--radius);overflow:hidden;box-shadow:0 1em 1.6em #01133840,0 0 0 2px var(--pop);transition:transform .3s}
+.tela:hover{scale:1;filter:none;transform:translateY(-6px)}
+.tela img{height:auto;aspect-ratio:4/5;object-fit:cover}
+.a .cena:nth-child(odd) .tela{rotate:-1.6deg}
+.a .cena:nth-child(even) .tela{rotate:1.6deg}
+.b .tela{border-color:#05152d;box-shadow:0 0 0 2px #22dfff,8px 8px 0 #00355c}
+.noite{--ink:#fff;--muted:#d3e4f6;--panel:#0c2a55;--pop:#5fefff;background:linear-gradient(#03142f,#03142fd9 45%,#03142f),url(noite.png) center/cover}
+.a .praca{background:linear-gradient(#bfeeff,#fff9ef)}
+.b .praca{background:radial-gradient(ellipse at 25% 50%,#0b3f73,transparent 60%),#05132c}
+.a .noite:before,.a .praca:before{content:'';position:absolute;inset:-1px 0 auto;height:clamp(16px,2vw,34px);background:#03142f;clip-path:var(--seam)}
+.a .vista+.noite:before{display:none}
+.praca .cena{grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:7%}
+.praca .cena h3{font:400 clamp(38px,5vw,80px)/1.1 Voo;letter-spacing:-.04em}
+.b .praca .cena h3{font:italic 800 clamp(44px,5.65vw,92px)/.98 'Barlow Condensed'}
+.praca .cena p{font-size:1.2em}
+
+/* Portas do início */
+.portas h2{margin-bottom:.6em}
+.grade{display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:repeat(2,minmax(clamp(210px,20vw,300px),auto)) minmax(clamp(190px,17vw,260px),auto);gap:clamp(12px,1.4vw,22px)}
+.porta{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;border-radius:var(--radius);color:#fff;background:#0b47ad;transition:transform .3s,box-shadow .3s}
+.porta:hover{scale:1;filter:none;transform:translateY(-5px);box-shadow:0 0 0 3px var(--accent)}
+.porta>img{position:absolute;inset:0;height:100%;object-fit:cover;z-index:-2;transition:scale .6s}
+.porta:hover>img{scale:1.04}
+.porta:after{content:'';position:absolute;inset:auto 0 0;height:11em;z-index:-1;background:linear-gradient(transparent,#041639d9 58%,#041639f2)}
+.porta span{padding:1.3em 1.5em;font-weight:600;line-height:1.35;max-width:34ch}
+.porta strong{display:block;font:400 clamp(27px,2.6vw,42px)/1.1 Voo;letter-spacing:-.02em;margin-bottom:.15em}
+.b .porta strong{font:italic 800 clamp(32px,3.3vw,54px)/1 'Barlow Condensed';text-transform:uppercase}
+.porta-jogo{grid-row:1/3}
+.a .porta-jogo>img{object-position:50% 100%}
+.porta-evolucao{background:radial-gradient(ellipse at 60% 35%,#a9ecff,#2490e6 62%,#0b58bd)}
+.b .porta-evolucao{background:radial-gradient(ellipse at 60% 35%,#0f6fb8,#062b5e 60%,#031735)}
+.porta-evolucao:after{height:6.5em;background:linear-gradient(transparent,#041639d9 60%)}
+.porta em{position:absolute;inset:4% 4% 5.2em 34%;z-index:-2;display:flex;justify-content:flex-end;align-items:flex-end;gap:2%}
+.porta em img{object-fit:contain;object-position:bottom;height:54%;width:22%;filter:drop-shadow(0 6px 4px #03214740);transition:translate .35s}
+.porta em img:nth-child(2){height:72%;width:27%}
+.porta em img:nth-child(3){height:100%;width:42%}
+.porta:hover em img{translate:0 -5%}
+.porta-videos>img{scale:1.35}
+.porta-videos:hover>img{scale:1.4}
+.porta-teste{grid-column:1/-1;background:url(baia.png) 50% 70%/cover}
+.b .porta-teste{background-image:url(../img/epico-v1/cidade-portal.webp)}
+.porta-teste:after{inset:0;height:auto;background:linear-gradient(90deg,#041639e8 20%,transparent 72%)}
+.porta-teste>img{inset:-4% 5% -22% auto;width:38%;height:130%;object-fit:contain}
+.porta-teste span{align-self:center}
+
+/* Passagem para a próxima página */
+.proxima{display:block;background:#e73a2c;color:#fff}
+.b .proxima{background:linear-gradient(100deg,#0c5fa5,#06264f 70%);border-top:2px solid #25d9ff}
+.proxima:hover{scale:1;filter:brightness(1.07)}
+.proxima .inside{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.2em 1em;padding-block:clamp(26px,2.8vw,46px)}
+.proxima small{font:700 14px/1.4 'IBM Plex Mono',monospace}
+.proxima strong{grid-column:1;font:400 clamp(25px,3vw,48px)/1.12 Voo;letter-spacing:-.025em}
+.b .proxima strong{font:italic 800 clamp(30px,3.7vw,60px)/1 'Barlow Condensed';text-transform:uppercase}
+.proxima i{grid-column:2;grid-row:1/3;border:0;background:none;width:auto;height:auto;font-size:clamp(34px,4vw,64px);transition:translate .25s}
+.proxima:hover i{translate:.2em 0}
+
+.escolha{display:flex;align-items:center;justify-content:center;gap:.8em;font-weight:700;margin-bottom:2em}
+.interna .lineage .inside{padding-top:clamp(34px,3.4vw,58px)}
+.interna .cinema:before{display:none}
+.interna .cinema .inside{padding-top:clamp(28px,3vw,52px)}
+.interna .cinema #playlist{width:34%;margin-top:0}
+.interna .cinema video{width:61%}
+.interna .callout:before{display:none}
+.a.interna .callout{background:radial-gradient(ellipse 40% 60% at 25% 52%,#b5e7ff,transparent),#fff9ef}
+.callout h2{font-size:clamp(34px,3.9vw,62px)}
+.passos{margin:1.2em 0 1.4em;padding:0;list-style:none;counter-reset:passo;max-width:46ch}
+.passos li{counter-increment:passo;display:grid;grid-template-columns:2.2em 1fr;gap:.8em;align-items:center;line-height:1.4;font-weight:600;padding:.55em 0}
+.passos li:before{content:counter(passo);display:grid;place-items:center;width:2.2em;height:2.2em;border-radius:50%;background:#061b40;color:#fff;font-weight:800}
+.b .passos li:before{background:var(--pop);color:#001332;border-radius:3px}
+.faq .heading img{width:78%}
+.faq summary{font-size:1.08em}
+body:has(.topo:last-child) footer{margin-top:0}
+
+@media(min-width:761px){
+ nav,.b header nav{gap:2.5vw}
+ .a header{gap:3vw}
+ .a nav{gap:2vw;font-size:1.65vw}
+ .b header{gap:4.4vw}
+ .b header:before{clip-path:polygon(0 0,100% 0,100% 46%,67% 46%,65% 75%,23% 75%,21% 95%,4% 95%,2% 63%,0 63%)}
+ .b header:after{clip-path:polygon(0 33%,3% 33%,5% 97%,28% 97%,30% 57%,85.2% 57%,88.2% 0,100% 0,88.2% 5%,85.2% 61%,30% 61%,28% 100%,5% 100%,3% 36%,0 36%)}
+}
+@media(max-width:760px){
+ .topo .inside{padding-block:calc(14vw + 92px) 15vw}
+ .topo:before{background:linear-gradient(#06256fb0,#06256f99)}
+ .b .topo:before{background:linear-gradient(#020d22a8,#020d2299 60%,#05132c)}
+ .cenas{grid-template-columns:1fr;gap:34px}
+ .cena{grid-template-columns:43% 1fr;gap:1.1em}
+ .cena h3{font-size:1.3em}
+ .b .cena h3{font-size:1.65em}
+ .cena p{line-height:1.42}
+ .tela{border-width:3px;border-radius:calc(var(--radius)*.65)}
+ .praca .cena{grid-template-columns:1fr;gap:1.6em}
+ .praca .cena .tela{max-width:300px;margin:auto}
+ .grade{display:flex;flex-direction:column}
+ .porta{min-height:220px}
+ .porta-jogo{min-height:340px}
+ .porta-teste:after{background:linear-gradient(transparent 20%,#041639e8 75%)}
+ .porta-teste{min-height:290px}
+ .porta-teste>img{inset:-6% 0 auto;width:100%;height:78%}
+ .porta-teste span{align-self:flex-end}
+ .interna .cinema #playlist,.interna .cinema video{width:100%}
+ .interna .cinema video{margin-top:1.3em}
+ .interna .faq .heading{display:none}
+ .interna .callout .team{max-width:300px}
+ .a.interna .callout{background:radial-gradient(ellipse 80% 30% at 50% 22%,#b5e7ff,transparent),#fff9ef}
+ .escolha{justify-content:flex-start}
+ .escolha select{flex:1;min-width:0}
+}
