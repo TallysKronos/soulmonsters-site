@@ -196,12 +196,15 @@ const pedida=new URLSearchParams(location.search).get('forma')
 }
 const film=$('#film')
 if(film){
-const films=[['trailer','Soulmonsters em movimento','0:35'],['shorts/mormaco','Mormaço no lago','0:12'],['shorts/retalho','O rosnado de Retalho','0:05']]
-switches($('#playlist'),films.map(([file,name,time],i)=>`<img loading="lazy" alt="" src="/video/${i?file+'.webp':'capa-trailer-tech.jpg'}"><span>${name}</span><time>${time}</time>`),i=>{
+const films=[['serie/ep2-primeira-manha','Primeira manhã: episódio 2','1:15'],['trailer','Soulmonsters em movimento','0:35'],['shorts/mormaco','Mormaço no lago','0:12'],['shorts/retalho','O rosnado de Retalho','0:05']]
+const capa=file=>'/video/'+(file==='trailer'?'capa-trailer-tech.jpg':file+'.webp')
+// O episódio tem uma versão leve para telas pequenas.
+const leve=file=>file.startsWith('serie/')&&matchMedia('(max-width:800px)').matches?'-720':''
+switches($('#playlist'),films.map(([file,name,time],i)=>`<img loading="lazy" alt="" src="${capa(file)}"><span>${name}</span><time>${time}</time>`),i=>{
  const [file,title]=films[i]
  film.setAttribute('aria-label',title)
- film.poster='/video/'+(i?file+'.webp':'capa-trailer-tech.jpg')
- film.src='/video/'+file+'.mp4'
+ film.poster=capa(file)
+ film.src='/video/'+file+leve(file)+'.mp4'
 })
 $('#playlist').addEventListener('click',e=>{if(e.target.closest('button')){
  if(film.getBoundingClientRect().top<0)film.scrollIntoView({block:'center'})
