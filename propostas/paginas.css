@@ -102,6 +102,7 @@ body:has(.topo:last-child) footer{margin-top:0}
 
 @media(min-width:761px){
  nav,.b header nav{gap:1.9vw}
+ .b header nav{gap:1.3vw;font-size:.92em}
  .a header{gap:2vw}
  .a nav{gap:1.5vw;font-size:max(13px,1.5vw)}
  .b header{gap:4.4vw}
@@ -109,7 +110,8 @@ body:has(.topo:last-child) footer{margin-top:0}
  .b header:after{clip-path:polygon(0 33%,3% 33%,5% 97%,28% 97%,30% 57%,85.2% 57%,88.2% 0,100% 0,88.2% 5%,85.2% 61%,30% 61%,28% 100%,5% 100%,3% 36%,0 36%)}
 }
 @media(max-width:760px){
- nav{font-size:clamp(13px,4.1vw,17px)}
+ nav,.a nav{font-size:clamp(11px,3.5vw,17px)}
+ nav a{white-space:nowrap}
  .topo .inside{padding-block:calc(14vw + 92px) 15vw}
  .topo:before{background:linear-gradient(#06256fb0,#06256f99)}
  .b .topo:before{background:linear-gradient(#020d22a8,#020d2299 60%,#05132c)}
