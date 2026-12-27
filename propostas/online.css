@@ -4,8 +4,8 @@
 .a .baixar.cta{background:linear-gradient(#ff8070,#ff4435);box-shadow:0 .2em #b33227;color:#041639}
 .baixar svg{width:1.15em;flex:none}
 .acoes small,.mmo small{font-size:15px;font-weight:600;line-height:1.45;max-width:34ch}
-.topo-online,.mmo{background:#2a7fe0 url(../img/online/corrida.webp) 100% 60%/cover}
-.a .topo-online,.b .topo-online{--arte:url(../img/online/corrida.webp);background-position:100% 60%}
+.topo-online,.mmo{background:#2a7fe0 url(../img/online/praca.webp) 100% 60%/cover}
+.a .topo-online,.b .topo-online{--arte:url(../img/online/praca.webp);background-position:100% 60%}
 .topo-online:before,.b .topo-online:before{background:linear-gradient(#0a2a6ecc,transparent 130px),linear-gradient(90deg,#0a2a6ee0,#0a2a6e99 30%,transparent 50%)}
 .topo-online .acoes,.mmo .acoes{flex-direction:column;align-items:flex-start}
 @media(min-width:761px){.topo-online p,.mmo p{max-width:min(28ch,31vw)}.b .topo-online h1{font-size:clamp(44px,5.9vw,100px)}}
@@ -29,9 +29,47 @@
 .noite .passos li:before{background:var(--pop);color:#001332}
 
 @media(max-width:760px){
- .topo-online,.mmo,.a .topo-online,.b .topo-online{--arte:url(../img/online/corrida-alta.webp);background-image:url(../img/online/corrida-alta.webp);background-position:50% 100%;padding-bottom:116vw}
+ .topo-online,.mmo,.a .topo-online,.b .topo-online{--arte:url(../img/online/praca.webp);background-image:url(../img/online/praca.webp);background-position:50% 100%;padding-bottom:116vw}
  .topo-online:before,.b .topo-online:before,.mmo:before{background:linear-gradient(#0a2a6ecc,#0a2a6e99 50%,transparent 72%)}
  .largas .cena{grid-template-columns:1fr;gap:.9em}
  .comecar{grid-template-columns:1fr}
  .baixar.cta{width:100%}
+}
+/* artes 019 */
+/* Soul Ink • ilustrações da abertura e da praça */
+.a .topo-online,.b .topo-online,.mmo{background:#08204b url(../img/online/praca.webp) center/cover}
+.topo-online #patrulha,.mmo #abertura{position:absolute;right:0;bottom:0;width:62%;aspect-ratio:1172/941;z-index:-1}
+.a .topo-online:before,.b .topo-online:before,.mmo:before{background:linear-gradient(90deg,#04132c 5%,#051936f7 32%,transparent 58%),linear-gradient(#061734aa,transparent 17%)}
+.topo-online .inside{min-height:50vw}
+.a .topo-online h1,.b .topo-online h1{font-size:clamp(45px,5.3vw,105px);max-width:7em}
+.mmo{background:#06142d}
+.mmo #abertura{width:61%;aspect-ratio:1672/941;top:50%;transform:translateY(-50%);background:url(../img/online/telhados.webp) center/cover}
+.mmo .inside{padding-block:5vw;min-height:34.3vw}
+.mmo .inside h2{font-size:4.3vw}
+.mmo .inside p,.mmo .inside small{max-width:31vw}
+@media(max-width:760px){
+ .a .topo-online,.b .topo-online,.mmo{padding-bottom:0;padding-top:calc(110px + 80vw);background:#051936 url(../img/online/praca.webp) center 110px/auto 81vw no-repeat}
+ .topo-online #patrulha,.mmo #abertura{top:110px;width:100%;transform:none;bottom:auto}
+ .a .topo-online:before,.b .topo-online:before,.mmo:before{background:none}
+ .topo-online .inside,.mmo .inside{padding-block:32px 55px}
+ .a .topo-online h1,.b .topo-online h1,.mmo .inside h2{font-size:10vw;max-width:none}
+ .mmo .inside p,.mmo .inside small{max-width:none}
+ .mmo{padding-top:56.3vw;background:#06142d}
+ .mmo #abertura{top:0}
+}
+
+@media(min-width:761px){
+ .topo-online .inside{min-height:calc(50vw + 64px)}
+ .topo-online #patrulha{width:min(62%,1060px)}
+ .mmo #abertura{clip-path:polygon(2% 0,100% 0,100% 100%,0 100%,1% 62%,0 66%)}
+}
+@media(max-width:760px){
+ body:has(.topo-online) header{background:#051936}
+ .topo-online .inside{padding-bottom:76px}
+}
+
+@media(min-width:761px) and (max-width:1150px){
+ .topo-online .acoes small{max-width:30vw}
+ .topo-online #patrulha{width:59%}
+ .topo-online .baixar.cta{padding-inline:1em}
 }
